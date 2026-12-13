@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="MiniClone — a tiny Minecraft-inspired voxel sandbox you can play in your browser." />
+  <title>MiniClone — a tiny voxel sandbox</title>
+  <link rel="icon" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="game" aria-label="Voxel world"></div>
+
+  <div id="loading">
+    <div class="logo-lg">MINI<span>CLONE</span></div>
+    <div class="loader-track"><i id="loaderBar"></i></div>
+    <div class="loader-status" id="loaderStatus">Building terrain…</div>
+    <div class="loader-tip">Tip: hold <b>Space</b> twice to fly — press <b>E</b> for blocks</div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="brand"><span class="brand-cube"></span>MINI<span>CLONE</span></div>
+    <div id="stats">XYZ 0 0 0<br />FPS --</div>
+    <div id="clock"><span id="clockIcon">☀</span><span id="clockText">06:00</span></div>
+
+    <div id="crosshair">
+      <i class="ch-h"></i><i class="ch-v"></i>
+      <div id="mineRing"></div>
+    </div>
+
+    <div id="bottom">
+      <div id="bars">
+        <div id="air" class="bar hidden"></div>
+        <div id="barRow">
+          <div id="hearts" class="bar"></div>
+          <div id="hunger" class="bar"></div>
+        </div>
+      </div>
+      <div id="hotbar"></div>
+      <div id="blockLabel"></div>
+    </div>
+
+    <button id="hint" aria-label="Play"><b>Click to play</b><span>WASD move · Space jump · LMB mine · RMB build</span></button>
+    <button id="soundToggle" title="Toggle sound (M)" aria-label="Toggle sound">🔊</button>
+    <button id="menuBtn" title="Menu" aria-label="Open menu">≡</button>
+    <div id="vignette"></div>
+    <div id="waterTint"></div>
+    <div id="hurtFlash"></div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="touchUI" class="hidden">
+    <div id="moveZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
+    <div id="actionBtns">
+      <button class="tbtn small" id="btnInv" aria-label="Blocks">▦</button>
+      <button class="tbtn" id="btnFly" aria-label="Fly">✈</button>
+      <button class="tbtn" id="btnJump" aria-label="Jump">⤒</button>
+      <button class="tbtn break" id="btnBreak" aria-label="Mine">⛏</button>
+      <button class="tbtn place" id="btnPlace" aria-label="Build">▣</button>
+    </div>
+  </div>
+
+  <div id="inventory" class="panel hidden">
+    <div class="panel-inner">
+      <div class="panel-head">
+        <h2>Blocks</h2>
+        <button class="xbtn" data-close="inventory" aria-label="Close">×</button>
+      </div>
+      <div id="invGrid" class="inv-grid"></div>
+      <p class="panel-note">Pick a block for the selected hotbar slot.</p>
+    </div>
+  </div>
+
+  <div id="pause" class="panel hidden">
+    <div class="panel-inner pause-inner">
+      <div class="panel-head"><h2>Game Paused</h2></div>
+      <div class="pause-grid">
+        <button class="mbtn primary" id="btnResume">Back to game</button>
+        <button class="mbtn" id="btnNewWorld">New world</button>
+        <button class="mbtn" id="btnReset">Reset this world</button>
+        <button class="mbtn" id="btnMute">Sound: on</button>
+        <label class="seed-field">Seed <input id="seedInput" inputmode="numeric" autocomplete="off" spellcheck="false" /></label>
+      </div>
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+        <div><kbd>Space</kbd> Jump / swim up</div>
+        <div><kbd>Space</kbd><kbd>Space</kbd> or <kbd>F</kbd> Fly</div>
+        <div><kbd>Shift</kbd> Sprint / fly down</div>
+        <div><kbd>LMB</kbd> Mine block <kbd>RMB</kbd> Place block</div>
+        <div><kbd>1</kbd>–<kbd>9</kbd> / wheel Hotbar <kbd>E</kbd> Blocks</div>
+      </div>
+      <p class="panel-note">World edits save automatically to this browser.</p>
+    </div>
+  </div>
+
+  <div id="death" class="hidden">
+    <div class="death-box">
+      <h2>You died!</h2>
+      <p id="deathMsg">The world got the better of you.</p>
+      <button class="mbtn primary" id="btnRespawn">Respawn</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
