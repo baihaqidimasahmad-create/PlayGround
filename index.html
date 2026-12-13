@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#080c0b" />
+    <meta name="description" content="Detention: Classroom 13 — a 3D stealth horror game. Find the slips. Stay quiet. Don't let her see you." />
+    <title>DETENTION — Classroom 13</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070b09'/%3E%3Cpath d='M8 32c8-12 40-12 48 0-8 12-40 12-48 0z' fill='none' stroke='%23c93030' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e4cc68'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="render-host"></div>
+      <div id="vignette"></div>
+      <div id="grain"></div>
+      <div id="flash"></div>
+
+      <div id="hud" class="hidden" aria-live="polite">
+        <header id="topbar">
+          <section id="objective-card" class="paper-card">
+            <div class="eyebrow">AFTER-SCHOOL DETENTION</div>
+            <div id="objective-title">FIND THE <span>5</span> SLIPS</div>
+            <div id="slip-pips" aria-label="Detention slips collected">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div id="objective-sub">Then get to the east exit.</div>
+          </section>
+
+          <section id="danger-meter" class="hidden" aria-label="Teacher awareness">
+            <div class="eye">
+              <span class="eye-pupil"></span>
+            </div>
+            <div class="danger-label">SHE'S WATCHING</div>
+            <div class="danger-track"><div id="danger-fill"></div></div>
+          </section>
+
+          <section id="top-actions">
+            <button id="mute-btn" class="icon-btn" aria-label="Toggle sound">SOUND ON</button>
+            <button id="pause-btn" class="icon-btn" aria-label="Pause game">II</button>
+          </section>
+        </header>
+
+        <aside id="map-card" class="paper-card">
+          <div class="map-head"><span>STAFF MAP</span><span id="map-floor">FLOOR 2</span></div>
+          <canvas id="minimap" width="220" height="132"></canvas>
+          <div class="map-legend"><span class="key slip"></span> SLIP <span class="key you"></span> YOU <span class="key her"></span> HER</div>
+        </aside>
+
+        <div id="status-strip">
+          <div id="nerves" aria-label="Nerve remaining">
+            <span class="nerves-label">NERVE</span>
+            <i class="nerve"></i><i class="nerve"></i><i class="nerve"></i>
+          </div>
+          <div id="stamina-wrap">
+            <span>BREATH</span>
+            <div id="stamina-track"><div id="stamina-fill"></div></div>
+          </div>
+        </div>
+
+        <div id="crosshair"><span></span></div>
+
+        <div id="prompt" class="hidden">
+          <span class="keycap" id="prompt-key">E</span>
+          <div><strong id="prompt-action">PICK UP</strong><small id="prompt-detail">Detention slip</small></div>
+        </div>
+
+        <div id="toast" class="hidden">
+          <div id="toast-kicker">DETENTION SLIP 1 / 5</div>
+          <div id="toast-text">“You forgot to be quiet.”</div>
+        </div>
+
+        <div id="hint">
+          <span><b>WASD</b> MOVE</span><span><b>SHIFT</b> RUN</span><span><b>E</b> INTERACT</span><span><b>ESC</b> PAUSE</span>
+        </div>
+
+        <div id="touch-controls">
+          <div id="joystick" aria-label="Movement joystick"><div id="joystick-knob"></div></div>
+          <div id="touch-buttons">
+            <button id="touch-use" class="touch-btn use">USE</button>
+            <button id="touch-run" class="touch-btn run">RUN</button>
+          </div>
+          <div id="look-hint">DRAG TO LOOK</div>
+        </div>
+
+        <div id="hide-overlay" class="hidden">
+          <div class="hide-slat"></div><div class="hide-slat"></div><div class="hide-slat"></div>
+          <p>HOLDING YOUR BREATH</p>
+          <small>Press E to leave the locker</small>
+        </div>
+      </div>
+
+      <section id="start-screen" class="screen">
+        <div class="start-panel">
+          <div class="stamp">PROPERTY OF RAVENWOOD HIGH</div>
+          <p class="kicker">A 3D STEALTH NIGHTMARE</p>
+          <h1>DETEN<span>TION</span></h1>
+          <div class="subtitle"><span></span> CLASSROOM 13 <span></span></div>
+          <p class="story">The bell rang three hours ago. The doors are chained. And Miss Grady is still patrolling the halls.</p>
+          <p class="mission">Find <b>five detention slips</b>, reach the east exit, and do not let her hear you.</p>
+          <button id="start-btn" class="big-btn" autofocus>
+            <span>START DETENTION</span>
+            <small>HEADPHONES RECOMMENDED</small>
+          </button>
+          <div class="start-controls">
+            <span><b>WASD</b> move</span><span><b>MOUSE</b> look</span><span><b>SHIFT</b> run</span><span><b>E</b> use / hide</span>
+          </div>
+          <div class="content-note">Contains sudden scares, flashing lights and creeping schoolteachers.</div>
+        </div>
+        <div class="start-side">
+          <div class="rule">01 <span>NO RUNNING<br />IN THE HALLS</span></div>
+          <div class="rule">02 <span>SHE CAN HEAR<br />YOUR FOOTSTEPS</span></div>
+          <div class="rule">03 <span>HIDE. BREATHE.<br />DO NOT SCREAM.</span></div>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="screen hidden">
+        <div class="modal">
+          <p class="kicker">DETENTION IS NOT OVER</p>
+          <h2>PAUSED</h2>
+          <p class="modal-copy">The halls are quiet. Too quiet.</p>
+          <button id="resume-btn" class="big-btn"><span>KEEP RUNNING</span><small>BACK TO THE HALLS</small></button>
+          <button id="pause-restart-btn" class="text-btn">RESTART THE NIGHT</button>
+          <button id="pause-quit-btn" class="text-btn">QUIT TO TITLE</button>
+        </div>
+      </section>
+
+      <section id="end-screen" class="screen hidden">
+        <div class="modal end-modal">
+          <p id="end-kicker" class="kicker">THE BELL RINGS TOMORROW</p>
+          <h2 id="end-title">YOU ESCAPED</h2>
+          <p id="end-copy" class="modal-copy"></p>
+          <div id="end-stats"></div>
+          <button id="again-btn" class="big-btn"><span>PLAY AGAIN</span><small>ANOTHER NIGHT. ANOTHER LESSON.</small></button>
+          <button id="title-btn" class="text-btn">BACK TO TITLE</button>
+        </div>
+      </section>
+
+      <div id="caught-caption" class="hidden">
+        <span>CAUGHT</span>
+        <small>DETENTION IS FOREVER</small>
+      </div>
+
+      <div id="loading-screen" class="screen">
+        <div class="loader">
+          <div class="loader-eye"></div>
+          <p>UNLOCKING CLASSROOM 13</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
