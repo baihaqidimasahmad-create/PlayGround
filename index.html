@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#302e2b">
+  <title>Chess — Play the game</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Chess home"><span class="brand-mark">♞</span><span>chess<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav"><a class="active" href="#play">Play</a><a href="#learn">Learn</a><a href="#puzzles">Puzzles</a></nav>
+    <div class="top-actions"><button class="icon-button" id="soundToggle" aria-label="Mute sound" title="Sound on">◖))</button><button class="profile"><span class="avatar-mini">♟</span><span>Guest</span><span class="chevron">⌄</span></button></div>
+  </header>
+  <main class="app-shell" id="play">
+    <section class="game-area" aria-label="Chess game">
+      <div class="board-column">
+        <div class="player-strip opponent-strip" id="topPlayer"></div>
+        <div class="board-wrap"><div id="board" class="board" role="grid" aria-label="Chess board"></div></div>
+        <div class="player-strip self-strip" id="bottomPlayer"></div>
+        <div class="board-footer"><div class="turn-indicator"><span id="turnDot"></span><span id="turnLabel">White to move</span></div><div class="footer-tools"><label class="theme-select"><span>Board</span><select id="themeSelect" aria-label="Board theme"><option value="classic">Classic green</option><option value="blue">Tournament blue</option><option value="wood">Walnut wood</option><option value="slate">Dark slate</option></select></label><button class="tool-button" id="flipButton" title="Flip board">↻ <span>Flip</span></button></div></div>
+      </div>
+      <aside class="game-panel">
+        <div class="panel-heading"><div><div class="eyebrow">LIVE GAME</div><h1 id="gameTitle">Play Chess</h1></div><button class="more-button" id="panelMenu" aria-label="More options">•••</button></div>
+        <div class="mode-card"><div class="mode-icon" id="modeIcon">♟</div><div class="mode-copy"><strong id="modeName">Play vs. Computer</strong><span id="modeDetails">Intermediate · 1100</span></div><button class="subtle-button" id="newGameButton">New game</button></div>
+        <div class="clock-card"><div class="clock-row" id="clockBlack"><div class="clock-player"><span class="clock-piece black-piece">♟</span><span id="clockBlackName">Computer</span></div><strong class="clock" id="blackClock">10:00</strong></div><div class="clock-divider"></div><div class="clock-row active-clock" id="clockWhite"><div class="clock-player"><span class="clock-piece white-piece">♙</span><span id="clockWhiteName">You</span></div><strong class="clock" id="whiteClock">10:00</strong></div></div>
+        <div class="moves-section"><div class="section-title"><h2>Moves</h2><span class="move-count" id="moveCount">0 moves</span></div><div class="move-list" id="moveList" aria-label="Move history"></div><div class="move-nav"><div class="nav-arrows"><button data-nav="start" aria-label="First move">|‹</button><button data-nav="prev" aria-label="Previous move">‹</button><button data-nav="next" aria-label="Next move">›</button><button data-nav="end" aria-label="Latest move">›|</button></div><button class="copy-button" id="copyPgn">Copy PGN</button></div></div>
+        <div class="match-actions"><button id="undoButton" class="secondary-action"><span>↶</span>Takeback</button><button id="drawButton" class="secondary-action"><span>＝</span>Offer draw</button><button id="resignButton" class="danger-action"><span>⚑</span>Resign</button></div>
+        <div class="panel-hint" id="panelHint"><span class="hint-spark">✦</span> Your move. Make it count.</div>
+      </aside>
+    </section>
+    <section class="below-board"><span class="online-dot"></span><strong>Chess is better together.</strong><span>Play a friend or challenge the computer.</span><button id="switchMode">Switch game mode</button></section>
+  </main>
+  <div class="modal-backdrop hidden" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle"><div class="modal setup-modal"><button class="modal-close" data-close aria-label="Close">×</button><div class="modal-kicker">A NEW CHALLENGE</div><h2 id="setupTitle">Set up your game</h2><p class="modal-lead">Choose how you want to play. Your next great game starts here.</p><div class="mode-tabs"><button class="mode-tab active" data-mode="computer">vs Computer</button><button class="mode-tab" data-mode="local">Local 2-player</button></div><div id="computerSettings"><div class="field-label">PLAY AS</div><div class="segmented" id="sidePicker"><button data-side="white" class="selected">♙ White</button><button data-side="black">♟ Black</button><button data-side="random">⤨ Random</button></div><div class="field-label">OPPONENT</div><div class="bot-grid"><button class="bot-option" data-bot="beginner"><span class="bot-avatar">🌱</span><span><b>Beginner</b><small>Learning · 600</small></span><i>✓</i></button><button class="bot-option selected" data-bot="intermediate"><span class="bot-avatar">🧠</span><span><b>Intermediate</b><small>Steady · 1100</small></span><i>✓</i></button><button class="bot-option" data-bot="club"><span class="bot-avatar">⚔️</span><span><b>Club Player</b><small>Sharp · 1500</small></span><i>✓</i></button><button class="bot-option" data-bot="master"><span class="bot-avatar">👑</span><span><b>Master</b><small>Elite · 1900</small></span><i>✓</i></button></div></div><div class="field-label">TIME CONTROL</div><div class="time-grid" id="timePicker"><button data-time="bullet">Bullet<small>1 + 0</small></button><button data-time="blitz">Blitz<small>3 + 2</small></button><button data-time="rapid" class="selected">Rapid<small>10 + 0</small></button><button data-time="classical">Classical<small>15 + 10</small></button><button data-time="unlimited">Unlimited<small>∞</small></button></div><button class="primary-button full-button" id="startGame">Start game <span>→</span></button></div></div>
+  <div class="modal-backdrop hidden" id="promotionModal" role="dialog" aria-modal="true" aria-label="Choose promotion"><div class="modal promotion-modal"><div class="modal-kicker">PAWN PROMOTION</div><h2>Choose your piece</h2><div class="promotion-options" id="promotionOptions"></div></div></div>
+  <div class="modal-backdrop hidden" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="modal result-modal"><div class="result-icon" id="resultIcon">♛</div><div class="modal-kicker">GAME COMPLETE</div><h2 id="resultTitle">Game over</h2><p class="modal-lead" id="resultReason"></p><div class="result-stats"><div><strong id="statMoves">0</strong><span>Half-moves</span></div><div><strong id="statDuration">0:00</strong><span>Duration</span></div><div><strong id="statResult">½–½</strong><span>Result</span></div></div><button class="primary-button full-button" id="playAgain">Play again <span>→</span></button><button class="text-button" data-close>Review game</button></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="chess.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
